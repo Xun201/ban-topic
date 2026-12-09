@@ -14,7 +14,7 @@ import sys
 
 VER = "0.1.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "plugins", "禁话题", "gui.py")
+SRC = os.path.join(HERE, "ai_toolbox_gui.py")
 DIST_DIR = os.path.join(HERE, "dist")
 EXE_NAME = "AI工具箱_v%s" % VER
 
