@@ -18,23 +18,11 @@
       "name": "记忆类",
       "version": "0.0.0",
       "repo": "待定",
-      "description": "读对话正文做记忆辅助（规划中，占位）",
+      "description": "读对话正文做记忆辅助（规划中；豆包桌面版读不到正文，读取来源评估中）",
       "required_caps": ["read"],
       "requires_interface": "1",
       "platforms": "all",
       "status": "规划中"
     }
   ]
-,
-    {
-      "id": "memory",
-      "name": "记忆",
-      "version": "0.1.0",
-      "repo": "https://github.com/Xun201/ai-toolbox-plugin-memory",
-      "description": "记住插件自己的使用记录：常用话题自动排前、上次用过与累计次数；不读对话",
-      "required_caps": ["insert"],
-      "requires_interface": "1",
-      "platforms": "all",
-      "status": "已实现（只写）"
-    }
-  }
+}
