@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "interface_version": "1",
+  "plugins": [
+    {
+      "id": "ban-topic",
+      "name": "禁话题",
+      "version": "0.1.0",
+      "repo": "https://github.com/Xun201/plugin-topic-seal",
+      "description": "跟 AI 聊天时按主题封存话题：选一个话题，自动把前置句写进输入框",
+      "required_caps": ["insert"],
+      "requires_interface": "1",
+      "platforms": "all",
+      "status": "已实现"
+    },
+    {
+      "id": "memory-recall",
+      "name": "记忆类",
+      "version": "0.0.0",
+      "repo": "待定",
+      "description": "读对话正文做记忆辅助（规划中，占位）",
+      "required_caps": ["read"],
+      "requires_interface": "1",
+      "platforms": "all",
+      "status": "规划中"
+    }
+  ]
+}
