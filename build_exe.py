@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""打包话题封存器为独立 exe（PyInstaller onefile + noconsole）。
+"""打包 AI 工具箱为独立 exe（PyInstaller onefile + noconsole）。
 
 用法：在本脚本所在目录执行
     python build_exe.py
-产物：dist/话题封存器_v0.1.0.exe（自带 Python 运行时，目标机器无需装 Python）
+产物：dist/AI工具箱_v0.1.0.exe（自带 Python 运行时，目标机器无需装 Python）
 依赖：pip install pyinstaller（构建机需要；运行时零第三方依赖，
       tkinter/pywin32 由 PyInstaller 自动收集）
 """
