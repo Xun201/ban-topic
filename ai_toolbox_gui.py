@@ -237,7 +237,7 @@ class App:
             self.plugin = None            # 降级：GUI 兜底词表仍可用
         if self.plugin is not None:
             self.host.register_plugin(self.plugin, {
-                "id": "ban-topic", "name": "禁话题", "version": "0.1.0",
+                "id": "ban-topic", "name": "禁话题插件", "version": "0.1.0",
                 "required_caps": ["insert"], "platforms": "all"})
             self.host.activate_all()
         self.host.start_discovery()          # 动态发现：AI 开→自动挂 adapter，关→自动注销
