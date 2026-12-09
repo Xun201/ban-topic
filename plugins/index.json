@@ -1,12 +1,12 @@
-{
+﻿{
   "version": 1,
   "interface_version": "1",
   "plugins": [
     {
       "id": "ban-topic",
-      "name": "禁话题插件",
+      "name": "禁话题",
       "version": "0.1.0",
-      "repo": "https://github.com/Xun201/ai-toolbox-plugin-ban-topic",
+      "repo": "https://github.com/Xun201/ai-toolbox-plugin-topic-seal",
       "description": "跟 AI 聊天时按主题封存话题：选一个话题，自动把前置句写进输入框",
       "required_caps": ["insert"],
       "requires_interface": "1",
@@ -25,16 +25,4 @@
       "status": "规划中"
     }
   ]
-,
-    {
-      "id": "memory",
-      "name": "记忆",
-      "version": "0.1.0",
-      "repo": "https://github.com/Xun201/ai-toolbox-plugin-memory",
-      "description": "记住插件自己的使用记录：常用话题自动排前、上次用过与累计次数；不读对话",
-      "required_caps": ["insert"],
-      "requires_interface": "1",
-      "platforms": "all",
-      "status": "已实现（只写）"
-    }
-  }
+}

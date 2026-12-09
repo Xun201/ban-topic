@@ -12,7 +12,7 @@ import os
 import subprocess
 import sys
 
-VER = "0.1.1"
+VER = "0.1.2"
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "ai_toolbox_gui.py")
 DIST_DIR = os.path.join(HERE, "dist")
@@ -36,8 +36,6 @@ def main():
         "--name", EXE_NAME,
         "--add-data", os.path.join(HERE, "plugins", "禁话题",
                                    "plugin.py") + ";plugins/ban_topic",
-        "--add-data", os.path.join(HERE, "plugins", "记忆",
-                                   "plugin.py") + ";plugins/memory",
         "--hiddenimport", "ai_toolbox.plugins.base",
         "--hiddenimport", "ai_toolbox.plugins",
         "--distpath", DIST_DIR,

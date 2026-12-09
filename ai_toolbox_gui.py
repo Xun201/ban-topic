@@ -118,35 +118,6 @@ else:
     build_clause = _build_clause_fallback
 
 
-def _load_memory_plugin():
-    """按文件路径加载记忆插件（只写形态）；失败返回 None（面板显示空记录）。"""
-    candidates = []
-    if getattr(sys, "frozen", False):
-        candidates.append(os.path.join(sys._MEIPASS, "plugins", "memory",
-                                       "plugin.py"))
-        candidates.append(os.path.join(BASE_DIR, "plugins", "记忆",
-                                       "plugin.py"))
-    else:
-        candidates.append(os.path.join(os.path.dirname(
-            os.path.abspath(__file__)), "plugins", "记忆", "plugin.py"))
-    for py in candidates:
-        try:
-            if not os.path.exists(py):
-                continue
-            spec = importlib.util.spec_from_file_location(
-                "xj3_memory_plugin", py)
-            mod = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(mod)
-            log("记忆插件模块加载成功：" + py)
-            return mod
-        except Exception as e:
-            log("记忆插件加载失败 %s：%s" % (py, e))
-    return None
-
-
-_MEMMOD = _load_memory_plugin()
-
-
 sys.excepthook = _excepthook
 
 # ── 剪贴板引擎（写入主路径已收编进剪贴板通用 adapter，此处仅存还原用）──
@@ -257,22 +228,18 @@ class App:
         self.own_hwnds = set()
         self.tracker = TargetTracker(lambda: self.own_hwnds)
         self.tracker.start()
-        # AI 工具箱：宿主装配（adapter 注册 + 插件加载，规范 §4）
-        self.host = Host(log=log, base_dir=BASE_DIR)
+        # AI 工具箱：宿主装配（adapter 注册 + 禁话题插件加载，规范 §4）
+        self.host = Host(log=log)
         self.host.register_adapter(ClipboardGenericAdapter())
-        self.plugin = None
         if _PLUGMOD is not None:
             self.plugin = _PLUGMOD.BanTopicPlugin()
+        else:
+            self.plugin = None            # 降级：GUI 兜底词表仍可用
+        if self.plugin is not None:
             self.host.register_plugin(self.plugin, {
-                "id": "ban-topic", "name": "禁话题插件", "version": "0.1.0",
+                "id": "ban-topic", "name": "禁话题", "version": "0.1.0",
                 "required_caps": ["insert"], "platforms": "all"})
-        # 记忆插件（只写）：记录本工具自己的使用情况
-        self.memory_plugin = _MEMMOD.MemoryPlugin(
-            store_path=os.path.join(BASE_DIR, "memory.json"))
-        self.host.register_plugin(self.memory_plugin, {
-            "id": "memory", "name": "记忆", "version": "0.1.0",
-            "required_caps": ["insert"], "platforms": "all"})
-        self.host.activate_all()
+            self.host.activate_all()
         self.host.start_discovery()          # 动态发现：AI 开→自动挂 adapter，关→自动注销
         # v23：悬浮窗跟随 AI 软件——主线程每秒 tick 检查（tkinter 线程安全）
         self._ai_last = None
@@ -355,42 +322,12 @@ class App:
                  font=("Microsoft YaHei", 9)).pack(anchor="w")
         self.entry = tk.Entry(pn, width=30, font=("Microsoft YaHei", 11))
         self.entry.pack(anchor="w", pady=(2, 6))
-        # 话题 chips：按「记忆」插件的使用次数排序（常用在前）
-        order = list(EXPAND.keys())
-        try:
-            used = {t: cnt for t, cnt, _ in self.memory_plugin.stats()}
-            order = sorted(order, key=lambda k: -used.get(k, 0))
-        except Exception:
-            pass
         chips = tk.Frame(pn, bg="#FFFFFF")
         chips.pack(anchor="w", pady=(0, 6))
-        for k in order:
-            cnt = ""
-            try:
-                used = {t: cnt2 for t, cnt2, _ in self.memory_plugin.stats()}
-                if used.get(k):
-                    cnt = "·%d" % used[k]
-            except Exception:
-                pass
-            tk.Button(chips, text=k + cnt, width=6, relief="groove",
+        for k in EXPAND:
+            tk.Button(chips, text=k, width=5, relief="groove",
                       command=lambda k=k: self.entry.insert("end", k)
                       ).pack(side="left", padx=1)
-        # 记忆行：上次用过 + 累计次数 + 清空按钮
-        try:
-            last = self.memory_plugin.last_used()
-            total = self.memory_plugin.total_count()
-            txt = ("上次用过：%s（%s）　已用 %d 次" % (last[0], last[1], total)
-                   if last else "还没有使用记录")
-        except Exception:
-            txt = "还没有使用记录"
-        memrow = tk.Frame(pn, bg="#FFFFFF")
-        memrow.pack(anchor="w", pady=(0, 4))
-        self.lbl_memory = tk.Label(memrow, text=txt, bg="#FFFFFF", fg="#6B7280",
-                                   font=("Microsoft YaHei", 8))
-        self.lbl_memory.pack(side="left")
-        tk.Button(memrow, text="清空记忆", relief="flat", bg="#FFFFFF",
-                  fg="#9CA3AF", font=("Microsoft YaHei", 8),
-                  command=self.on_clear_memory).pack(side="right")
         btn = tk.Button(pn, text="插 入", width=26, bg="#2563EB", fg="#FFFFFF",
                         relief="flat", font=("Microsoft YaHei", 11, "bold"),
                         command=self.on_insert)
@@ -399,14 +336,6 @@ class App:
                                    font=("Microsoft YaHei", 9), wraplength=280,
                                    justify="left")
         self.lbl_status.pack(anchor="w")
-
-    def on_clear_memory(self):
-        try:
-            self.memory_plugin.clear()
-            self.lbl_memory.config(text="还没有使用记录")
-            log("使用记录已清空")
-        except Exception as e:
-            log("清空记忆失败：%s" % e)
 
     def show_panel(self):
         self.capture_target()
@@ -455,11 +384,6 @@ class App:
                 except NotImplementedError:
                     ok, msg = False, "当前平台不支持写入输入框"
         log("插入：%s（%s）" % ("成功" if ok else "失败", msg))
-        if ok and self.memory_plugin is not None:
-            try:
-                self.memory_plugin.record_usage(topic)   # 记忆插件：记自己的使用
-            except Exception as e:
-                log("使用记录失败：%s" % e)
         if ok:
             self.lbl_status.config(text="已插入 ✓ 记得继续写你的问题",
                                    fg="#059669")
