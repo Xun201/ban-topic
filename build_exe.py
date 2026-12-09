@@ -12,7 +12,7 @@ import os
 import subprocess
 import sys
 
-VER = "0.1.0"
+VER = "0.1.1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "ai_toolbox_gui.py")
 DIST_DIR = os.path.join(HERE, "dist")
