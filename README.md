@@ -1,8 +1,21 @@
-# 话题封存器
+# AI 工具箱
 
 ![License](https://img.shields.io/badge/License-Proprietary-blue) ![Use](https://img.shields.io/badge/Use-Free--for--Personal--Non--Commercial-green)
 
-一句话：跟 AI 聊天时，点一下蓝色小方块、选一个话题，工具自动把「这次别聊 X」的前提句写进你正在打字的输入框——AI 就绕开那个话题。
+一句话：给常用 AI 客户端做的小工具箱——每个插件解决一个跟 AI 打交道时的具体麻烦。
+
+## 产品结构（三层）
+
+```
+AI 工具箱（外壳 / 软件本体）
+  └─ AI 插件转接（中间层：写一次，各家 AI 都能用）
+       ├─ 禁话题   ← 已实现：跟 AI 聊天时按主题封存话题
+       └─ 记忆类   ← 规划中（占位）
+```
+
+- **禁话题**（已实现）：见下文用法
+- **记忆类**（规划中）：占位，未实现
+- **AI 插件转接层**（规划中）：目标是插件写一次、各 AI 平台通用
 
 ## 为什么
 
@@ -54,3 +67,9 @@ python topic_seal_tray.py
 - ❌ 不可以：修改、再分发、任何商业用途（详见 [LICENSE](LICENSE)）
 
 依赖声明：本工具使用了 pywin32（PSF 许可）、Pillow（MIT-CMU 许可），均为宽松许可，声明随源码发布保留。
+
+## 仓库结构
+
+- **本仓（ai-toolbox）**：宿主外壳、adapter 基类与剪贴板通用 adapter、接口规范（汇报资料/）、插件清单 plugins/index.json、构建脚本
+- **插件一插件一仓**：每个插件独立仓库（含自己的 manifest/README/LICENSE），互不拖累；宿主按 manifest 的 requires_interface 与本仓 INTERFACE_VERSION 匹配，不匹配拒绝加载
+- **命名规则**：所有插件仓统一前缀 i-toolbox-plugin-<功能>（如 ai-toolbox-plugin-topic-seal＝禁话题）
