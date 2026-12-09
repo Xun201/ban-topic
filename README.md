@@ -1,5 +1,7 @@
 # 话题封存器
 
+![License](https://img.shields.io/badge/License-Proprietary-blue) ![Use](https://img.shields.io/badge/Use-Free--for--Personal--Non--Commercial-green)
+
 一句话：跟 AI 聊天时，点一下蓝色小方块、选一个话题，工具自动把「这次别聊 X」的前提句写进你正在打字的输入框——AI 就绕开那个话题。
 
 ## 为什么
@@ -44,6 +46,11 @@ python topic_seal_tray.py
 - 删除整个目录即可，无注册表项、无服务残留
 - 开机自启（可选安装项）：删除计划任务 `XJ3-TopicSeal-Logon`
 
-## 许可证
+## 许可
 
-待定（老板拍板后补）。
+**专有许可（Proprietary）——个人非商业免费使用**，不是开源许可。
+
+- ✅ 你可以：免费下载、安装、在自己电脑上个人使用
+- ❌ 不可以：修改、再分发、任何商业用途（详见 [LICENSE](LICENSE)）
+
+依赖声明：本工具使用了 pywin32（PSF 许可）、Pillow（MIT-CMU 许可），均为宽松许可，声明随源码发布保留。
