@@ -1,0 +1,21 @@
+# 构建产物
+dist/
+build/
+*.spec
+*.exe
+
+# 运行时产物
+*.log
+__pycache__/
+*.pyc
+
+# 备份（本地保留，Git 不碰）
+*.bak
+*.bak-*
+
+# 截图与临时验证件（本地留存不入库）
+*.png
+
+# 系统文件
+Thumbs.db
+.DS_Store
