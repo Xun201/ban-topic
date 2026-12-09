@@ -328,10 +328,15 @@ class App:
             tk.Button(chips, text=k, width=5, relief="groove",
                       command=lambda k=k: self.entry.insert("end", k)
                       ).pack(side="left", padx=1)
-        btn = tk.Button(pn, text="插 入", width=26, bg="#2563EB", fg="#FFFFFF",
+        rowbtn = tk.Frame(pn, bg="#FFFFFF")
+        rowbtn.pack(fill="x", pady=(4, 2))
+        tk.Button(rowbtn, text="退 出", width=6, bg="#FFFFFF", fg="#DC2626",
+                  relief="groove", font=("Microsoft YaHei", 10),
+                  command=self.quit).pack(side="right")
+        btn = tk.Button(rowbtn, text="插 入", width=19, bg="#2563EB", fg="#FFFFFF",
                         relief="flat", font=("Microsoft YaHei", 11, "bold"),
                         command=self.on_insert)
-        btn.pack(pady=(4, 2))
+        btn.pack(side="left", expand=True, fill="x")
         self.lbl_status = tk.Label(pn, text="", bg="#FFFFFF", fg="#059669",
                                    font=("Microsoft YaHei", 9), wraplength=280,
                                    justify="left")
