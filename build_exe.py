@@ -14,9 +14,9 @@ import sys
 
 VER = "0.1.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "topic_seal_tray.py")
+SRC = os.path.join(HERE, "plugins", "禁话题", "gui.py")
 DIST_DIR = os.path.join(HERE, "dist")
-EXE_NAME = "话题封存器_v%s" % VER
+EXE_NAME = "AI工具箱_v%s" % VER
 
 
 def sha256_file(path):
@@ -34,6 +34,8 @@ def main():
         sys.executable, "-m", "PyInstaller",
         "--onefile", "--noconfirm", "--noconsole",
         "--name", EXE_NAME,
+        "--add-data", os.path.join(HERE, "plugins", "禁话题",
+                                   "plugin.py") + ";plugins/ban_topic",
         "--distpath", DIST_DIR,
         "--workpath", os.path.join(HERE, "build"),
         "--specpath", os.path.join(HERE, "build"),
