@@ -20,5 +20,3 @@ __pycache__/
 Thumbs.db
 .DS_Store
 
-# 插件部署实例（源头在各插件独立仓，本仓只留 index.json）
-plugins/*/

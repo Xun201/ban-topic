@@ -36,6 +36,8 @@ def main():
         "--name", EXE_NAME,
         "--add-data", os.path.join(HERE, "plugins", "禁话题",
                                    "plugin.py") + ";plugins/ban_topic",
+        "--hiddenimport", "ai_toolbox.plugins.base",
+        "--hiddenimport", "ai_toolbox.plugins",
         "--distpath", DIST_DIR,
         "--workpath", os.path.join(HERE, "build"),
         "--specpath", os.path.join(HERE, "build"),

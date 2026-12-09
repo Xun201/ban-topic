@@ -41,14 +41,14 @@ cd 工具
 python build_exe.py
 ```
 
-产物 `dist/话题封存器_v0.1.0.exe` 双击即用，目标机器无需装 Python（自带运行时）。
+产物 `dist/AI工具箱_v0.1.0.exe` 双击即用，目标机器无需装 Python（自带运行时）。
 
 ## 运行方式（不打包）
 
 ```bash
-工具/启动话题封存器.bat     # 需要 PATH 里有 pythonw
+启动AI工具箱.bat     # 需要 PATH 里有 pythonw
 # 或
-python topic_seal_tray.py
+python ai_toolbox_gui.py
 ```
 
 依赖：Python 3.8+，pywin32（`pip install pywin32`），tkinter（标准库自带）。
@@ -57,7 +57,7 @@ python topic_seal_tray.py
 
 - 关掉悬浮窗（右键小方块 → 退出），托盘图标随之消失
 - 删除整个目录即可，无注册表项、无服务残留
-- 开机自启（可选安装项）：删除计划任务 `XJ3-TopicSeal-Logon`
+- 如安装过开机自启，可在系统计划任务里找 AI工具箱 相关项删除
 
 ## 许可
 
@@ -72,4 +72,4 @@ python topic_seal_tray.py
 
 - **本仓（ai-toolbox）**：宿主外壳、adapter 基类与剪贴板通用 adapter、接口规范（汇报资料/）、插件清单 plugins/index.json、构建脚本
 - **插件一插件一仓**：每个插件独立仓库（含自己的 manifest/README/LICENSE），互不拖累；宿主按 manifest 的 requires_interface 与本仓 INTERFACE_VERSION 匹配，不匹配拒绝加载
-- **命名规则**：所有插件仓统一前缀 i-toolbox-plugin-<功能>（如 ai-toolbox-plugin-topic-seal＝禁话题）
+- **命名规则**：所有插件仓统一前缀 ai-toolbox-plugin-<功能>（如 ai-toolbox-plugin-topic-seal＝禁话题）
