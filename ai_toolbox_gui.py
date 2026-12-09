@@ -313,7 +313,7 @@ class App:
         pn.withdraw()
         self.panel = pn
 
-        tk.Label(pn, text="AI工具箱", bg="#FFFFFF", fg="#2563EB",
+        tk.Label(pn, text="禁话题", bg="#FFFFFF", fg="#2563EB",
                  font=("Microsoft YaHei", 12, "bold")).pack(anchor="w")
         self.lbl_target = tk.Label(pn, text="目标窗口：（自动捕获）", bg="#FFFFFF",
                                    fg="#6B7280", font=("Microsoft YaHei", 9))
@@ -508,7 +508,7 @@ class TrayIcon:
             if nid is None:
                 return
             nid.szInfo = str(msg)[:255]
-            nid.szInfoTitle = "AI工具箱"
+            nid.szInfoTitle = "禁话题"
             nid.dwInfoFlags = 0x4                    # NIF_INFO
             import ctypes as _c
             shell32 = _c.WinDLL("shell32")
@@ -723,7 +723,7 @@ def main():
         log("已有实例在跑，退出")
         root = tk.Tk()
         root.withdraw()
-        messagebox.showinfo("AI工具箱", "已经在运行了（屏幕角落的小方块）")
+        messagebox.showinfo("禁话题", "已经在运行了（屏幕角落的小方块）")
         return
     app = App()
     log("应用初始化完成")
@@ -735,7 +735,7 @@ def main():
     global _TRAY
     _TRAY = TrayIcon(
         ico_path=ico,
-        tip="AI工具箱（点开面板）",
+        tip="禁话题（点开面板）",
         on_open=app.show_panel,           # 内部 root.after 调度，托盘线程安全
         on_exit=lambda: app.root.after(0, app.shutdown),
     )
@@ -743,7 +743,7 @@ def main():
     if _TRAY.hwnd is None:
         log("警告：托盘窗口创建失败（图标未加上）")
     else:
-        _TRAY.notify("AI工具箱已启动：屏幕角落有蓝色小方块，托盘里也有图标")
+        _TRAY.notify("禁话题已启动：屏幕角落有蓝色小方块，托盘里也有图标")
         log("托盘气泡通知已发")
     app.run()
     log("主循环退出")

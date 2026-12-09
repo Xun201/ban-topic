@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""打包 AI 工具箱为独立 exe（PyInstaller onefile + noconsole）。
+"""打包禁话题为独立 exe（PyInstaller onefile + noconsole）。
 
 用法：在本脚本所在目录执行
     python build_exe.py
-产物：dist/AI工具箱_v0.1.0.exe（自带 Python 运行时，目标机器无需装 Python）
+产物：dist/禁话题_v0.2.0.exe（自带 Python 运行时，目标机器无需装 Python）
 依赖：pip install pyinstaller（构建机需要；运行时零第三方依赖，
       tkinter/pywin32 由 PyInstaller 自动收集）
 """
@@ -12,11 +12,11 @@ import os
 import subprocess
 import sys
 
-VER = "0.1.2"
+VER = "0.2.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "ai_toolbox_gui.py")
 DIST_DIR = os.path.join(HERE, "dist")
-EXE_NAME = "AI工具箱_v%s" % VER
+EXE_NAME = "禁话题_v%s" % VER
 
 
 def sha256_file(path):
