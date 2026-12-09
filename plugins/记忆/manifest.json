@@ -1,0 +1,8 @@
+{
+  "id": "memory",
+  "name": "记忆",
+  "version": "0.1.0",
+  "requires_interface": "1",
+  "required_caps": ["insert"],
+  "platforms": "all"
+}

@@ -1,6 +1,6 @@
 {
   "id": "ban-topic",
-  "name": "禁话题",
+  "name": "禁话题插件",
   "version": "0.1.0",
   "requires_interface": "1",
   "required_caps": ["insert"],
