@@ -193,12 +193,23 @@ def ai_running():
 
 
 def acquire_single_instance():
-    import ctypes
+    """单实例锁：必须按「所有权」判断而非「对象是否存在」——
+    前任实例被杀后其残留句柄会让命名互斥体继续存在，
+    只查 GetLastError==183 会把「没人持有」误判成「已在跑」。
+    正确做法：请求所有权（bInitialOwner=True），再拿 WaitForSingleObject
+    复核（WAIT_ABANDONED=前任死亡，所有权归我们；TIMEOUT=真有实例在跑）。"""
     global _MUTEX_HOLD
-    handle = ctypes.windll.kernel32.CreateMutexW(
-        None, False, "XJ3_TOPIC_SEAL_TRAY")
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    handle = kernel32.CreateMutexW(None, True, "XJ3_TOPIC_SEAL_TRAY")
     _MUTEX_HOLD = handle
-    return ctypes.GetLastError() != 183
+    if not handle:
+        return True                      # 创建失败就放行，别把工具锁死
+    if ctypes.GetLastError() != 183:     # ERROR_ALREADY_EXISTS
+        return True                      # 新建成功，所有权在手
+    res = kernel32.WaitForSingleObject(handle, 300)
+    if res in (0, 0x80):                 # WAIT_OBJECT_0 / WAIT_ABANDONED
+        return True                      # 前任已死，所有权归我们
+    return False                         # 真有实例持有所有权
 
 
 class App:
@@ -413,12 +424,23 @@ _MUTEX_HOLD = None
 
 
 def acquire_single_instance():
-    import ctypes
+    """单实例锁：必须按「所有权」判断而非「对象是否存在」——
+    前任实例被杀后其残留句柄会让命名互斥体继续存在，
+    只查 GetLastError==183 会把「没人持有」误判成「已在跑」。
+    正确做法：请求所有权（bInitialOwner=True），再拿 WaitForSingleObject
+    复核（WAIT_ABANDONED=前任死亡，所有权归我们；TIMEOUT=真有实例在跑）。"""
     global _MUTEX_HOLD
-    handle = ctypes.windll.kernel32.CreateMutexW(
-        None, False, "XJ3_TOPIC_SEAL_TRAY")
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    handle = kernel32.CreateMutexW(None, True, "XJ3_TOPIC_SEAL_TRAY")
     _MUTEX_HOLD = handle
-    return ctypes.GetLastError() != 183
+    if not handle:
+        return True                      # 创建失败就放行，别把工具锁死
+    if ctypes.GetLastError() != 183:     # ERROR_ALREADY_EXISTS
+        return True                      # 新建成功，所有权在手
+    res = kernel32.WaitForSingleObject(handle, 300)
+    if res in (0, 0x80):                 # WAIT_OBJECT_0 / WAIT_ABANDONED
+        return True                      # 前任已死，所有权归我们
+    return False                         # 真有实例持有所有权
 
 
 # ── 托盘图标（win32 原生 Shell_NotifyIcon，独立线程，不占主线程）──
